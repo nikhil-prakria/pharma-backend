@@ -1,0 +1,14 @@
+# Dependency directories
+node_modules/
+dist/
+# Environment variables
+.env*
+.env.*
+.envrc
+# IDE files
+.vscode/
+.idea/
+# Logs
+*.log
+.npmignore
+bin
