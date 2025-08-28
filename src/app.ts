@@ -10,6 +10,12 @@ import { RouteErrorHandler } from "./middlewares/routeErrorHandler.middleware";
 import path from "path";
 import faqRouter from "./routes/faq.route";
 import blogRouter from "./routes/blog.route";
+import inquiryRouter from "./routes/inquiry.route";
+import productRouter from "./routes/product.route";
+import testimonialRouter from "./routes/testimonial.route";
+import eventRouter from "./routes/event.route";
+import sliderRouter from "./routes/slider.route";
+
 const app = express();
 
 //Use of CORS
@@ -28,8 +34,13 @@ type CustomExpress = {
 app.use("/temp", express.static(path.join(process.cwd(), "temp")));
 
 //routes declaration
-app.use("/faq", faqRouter);
-app.use("/blog", blogRouter);
+app.use("/api/faq", faqRouter);
+app.use("/api/blog", blogRouter);
+app.use("/api/inquiry", inquiryRouter);
+app.use("/api/product", productRouter);
+app.use("/api/testimonial", testimonialRouter);
+app.use("/api/event", eventRouter);
+app.use("/api/slider", sliderRouter);
 
 // Invalid Path Error Handler 
 app.use(RouteErrorHandler);

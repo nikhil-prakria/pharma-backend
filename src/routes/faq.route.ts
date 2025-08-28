@@ -1,12 +1,15 @@
 import { Router } from 'express';
-import { createFaq, deleteFaq, getAllFaqs } from '../controllers/faq.controller';
+import { createFaq, deleteFaq, getAllFaqs, getFaqById, updateFaq } from '../controllers/faq.controller';
 
 const faqRouter = Router();
 
-faqRouter.get("/" , getAllFaqs);
-faqRouter.post("/" , createFaq);
-faqRouter.delete("/:id" , deleteFaq);
+// Public routes
+faqRouter.get("/", getAllFaqs);
+faqRouter.get("/:id", getFaqById);
 
-
+// Admin routes
+faqRouter.post("/", createFaq);
+faqRouter.put("/:id", updateFaq);
+faqRouter.delete("/:id", deleteFaq);
 
 export default faqRouter;

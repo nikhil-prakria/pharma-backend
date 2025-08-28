@@ -1,28 +1,36 @@
-import mongoose, { Schema, Document } from 'mongoose';
+import { Schema, model, Document } from "mongoose";
 
 export interface IProduct extends Document {
     name: string;
-    slug: string
-    description: string
-    sku: { type: String, unique: true, sparse: true },
-    stock: { type: Number, default: 0 },
-    images: [{ type: String }],
-    tags: [{ type: String, index: true }],
-    isActive: { type: Boolean, default: true },
+    description: string;
+    price: number;
+    category: string;
+    images: string[];
+    features: string[];
+    specifications: Record<string, any>;
+    availability: boolean;
+    rating: number;
+    reviewCount: number;
+    createdAt: Date;
+    updatedAt: Date;
 }
 
-const FaqSchema: Schema = new Schema<IProduct>(
+const ProductSchema = new Schema<IProduct>(
     {
-        name: { type: String, required: true, trim: true },
-        slug: { type: String, required: true, unique: true, lowercase: true, index: true },
-        description: { type: String },
-        sku: { type: String, unique: true, sparse: true },
-        stock: { type: Number, default: 0 },
-        images: [{ type: String }],
-        tags: [{ type: String, index: true }],
-        isActive: { type: Boolean, default: true },
+        name: { type: String, required: true },
+        description: { type: String, required: true },
+        price: { type: Number, required: true },
+        category: { type: String, required: true },
+        images: [{ type: String, default: [] }],
+        features: [{ type: String, default: [] }],
+        specifications: { type: Schema.Types.Mixed, default: {} },
+        availability: { type: Boolean, default: true },
+        rating: { type: Number, default: 0, min: 0, max: 5 },
+        reviewCount: { type: Number, default: 0 }
     },
-    { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
+    {
+        timestamps: true,
+    }
 );
 
-export default mongoose.model<IProduct>('Faq', FaqSchema);
+export const Product = model<IProduct>("Product", ProductSchema);
